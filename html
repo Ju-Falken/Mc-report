@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>McDonald's 2025 Performance Summary</title>
+  <!-- Font Awesome Icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f5f3f0;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      padding: 2rem 1rem;
+      color: #1e1e1e;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+      padding: 2rem 2rem 2.5rem;
+      transition: all 0.2s;
+    }
+
+    /* header / brand */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 2px solid #f0ebe6;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .brand i {
+      font-size: 2.2rem;
+      color: #da291c;
+      background: #fef0ed;
+      padding: 0.5rem;
+      border-radius: 60px;
+    }
+
+    .brand h1 {
+      font-weight: 600;
+      font-size: 2rem;
+      letter-spacing: -0.3px;
+      color: #1e1e1e;
+    }
+
+    .brand .badge {
+      margin-left: auto;
+      background: #da291c;
+      color: white;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      background: #c4241a;
+    }
+
+    .subhead {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      margin-bottom: 2rem;
+      background: #faf8f6;
+      padding: 1rem 1.5rem;
+      border-radius: 60px;
+      align-items: center;
+    }
+
+    .subhead span {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      color: #2c2c2c;
+    }
+
+    .subhead i {
+      color: #da291c;
+      width: 1.2rem;
+    }
+
+    /* grid cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0 2rem;
+    }
+
+    .card {
+      background: #fcfbfa;
+      border-radius: 28px;
+      padding: 1.8rem 1.8rem 2rem;
+      transition: 0.2s ease;
+      border: 1px solid #efebe7;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .card:hover {
+      border-color: #da291c30;
+      box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.08);
+    }
+
+    .card .icon {
+      font-size: 2rem;
+      color: #da291c;
+      margin-bottom: 0.75rem;
+      display: inline-block;
+      background: #fff1ed;
+      padding: 0.45rem 0.7rem;
+      border-radius: 60px;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.2px;
+    }
+
+    .card h3 i {
+      font-size: 0.9rem;
+      margin-left: 0.4rem;
+      color: #6b6b6b;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .card li {
+      padding: 0.4rem 0 0.4rem 1.6rem;
+      position: relative;
+      font-size: 0.96rem;
+      color: #2a2a2a;
+      border-bottom: 1px solid #f0ece8;
+    }
+
+    .card li:last-child {
+      border-bottom: none;
+    }
+
+    .card li::before {
+      content: "◆";
+      color: #da291c;
+      position: absolute;
+      left: 0;
+      font-size: 0.65rem;
+      top: 0.6rem;
+    }
+
+    .card .highlight {
+      font-weight: 600;
+      color: #1e1e1e;
+    }
+
+    .card .small-meta {
+      display: block;
+      font-size: 0.8rem;
+      color: #6b6b6b;
+      margin-top: 0.25rem;
+    }
+
+    /* stat boxes */
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2.5rem;
+      background: #f3f0ec;
+      border-radius: 60px;
+      padding: 1.2rem 2rem;
+      margin: 2rem 0 1.5rem;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-item .number {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #1e1e1e;
+      letter-spacing: -0.5px;
+    }
+
+    .stat-item .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #5f5f5f;
+      margin-top: 0.1rem;
+    }
+
+    /* quote block */
+    .quote {
+      background: #fcf8f5;
+      border-left: 6px solid #da291c;
+      padding: 1.5rem 2rem;
+      border-radius: 24px;
+      margin: 2rem 0 1.5rem;
+      font-style: italic;
+      color: #1e1e1e;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+
+    .quote i {
+      color: #da291c;
+      margin-right: 0.3rem;
+    }
+
+    .quote strong {
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .footer-note {
+      border-top: 2px solid #f0ebe6;
+      margin-top: 2.5rem;
+      padding-top: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: #3d3d3d;
+    }
+
+    .footer-note i {
+      color: #da291c;
+      margin-right: 0.3rem;
+    }
+
+    .footer-note .disclaimer {
+      opacity: 0.65;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 1.25rem; }
+      .brand h1 { font-size: 1.6rem; }
+      .stats { border-radius: 32px; padding: 1.2rem; }
+      .stat-item .number { font-size: 1.7rem; }
+      .subhead { border-radius: 32px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- header -->
+  <div class="brand">
+    <i class="fas fa-burger"></i>
+    <h1>McDonald's · 2025</h1>
+    <span class="badge"><i class="fas fa-chart-line" style="margin-right: 6px;"></i> Q4 & full year</span>
+  </div>
+
+  <!-- quick facts -->
+  <div class="subhead">
+    <span><i class="fas fa-store-alt"></i> 45,000+ locations · 100+ countries</span>
+    <span><i class="fas fa-calendar-alt"></i> year ended Dec 31, 2025</span>
+    <span><i class="fas fa-arrow-up"></i> Global comp sales <strong>+5.7%</strong> Q4</span>
+  </div>
+
+  <!-- stats highlight -->
+  <div class="stats">
+    <div class="stat-item">
+      <div class="number">$139B</div>
+      <div class="label">Systemwide sales</div>
+    </div>
+    <div class="stat-item">
+      <div class="number">+7%</div>
+      <div class="label">systemwide growth</div>
+    </div>
+    <div class="stat-item">
+      <div class="number">210M</div>
+      <div class="label">90-day loyalty users</div>
+    </div>
+    <div class="stat-item">
+      <div class="number">$37B</div>
+      <div class="label">loyalty sales</div>
+    </div>
+  </div>
+
+  <!-- 3 cards: successes, challenges, reasons positive -->
+  <div class="grid">
+    <!-- Successes -->
+    <div class="card">
+      <div class="icon"><i class="fas fa-check-circle"></i></div>
+      <h3>✅ Successes <i class="fas fa-arrow-trend-up" style="color:#2b7a4b;"></i></h3>
+      <ul>
+        <li><span class="highlight">Global sales growth</span> +7% ($139B) · +$9B year-over-year</li>
+        <li><span class="highlight">Q4 comp sales</span> +5.7% (U.S. +6.8% · IOM +5.2% · IDL +4.5%)</li>
+        <li><span class="highlight">Loyalty program</span> sales +20% to $37B · active users +19% → 210M</li>
+        <li><span class="highlight">Profitability</span> EPS $11.95 (+5%) · adjusted EPS $12.20 (+4%)</li>
+        <li><span class="highlight">Dividend</span> +5% to $1.86/share · free cash flow $7.19B</li>
+        <li><span class="highlight">Segment strength</span> U.K., Germany, Australia, Japan lead growth</li>
+      </ul>
+    </div>
+
+    <!-- Challenges -->
+    <div class="card">
+      <div class="icon"><i class="fas fa-triangle-exclamation"></i></div>
+      <h3>⚠️ Challenges</h3>
+      <ul>
+        <li><span class="highlight">Currency headwinds</span> constant-currency growth lagged reported (revenues +10% reported vs +6% constant in Q4)</li>
+        <li><span class="highlight">Restructuring costs</span> $229M pre-tax for full year · $80M in Q4 (“Accelerating the Organization”)</li>
+        <li><span class="highlight">Slower full-year pace</span> comp sales +3.1% vs strong Q4 (+5.7%) – but momentum improved</li>
+        <li><span class="highlight">EPS impact</span> charges reduced EPS by $0.25 for the year · adjusted EPS growth +4% (constant)</li>
+        <li><span class="highlight">Operating income</span> +6% reported, +4% constant — below revenue growth due to costs</li>
+      </ul>
+    </div>
+
+    <!-- Reasons to be positive -->
+    <div class="card">
+      <div class="icon"><i class="fas fa-sun"></i></div>
+      <h3>🌟 Reasons to be positive</h3>
+      <ul>
+        <li><span class="highlight">Strong Q4 momentum</span> comp sales +5.7% signals accelerating growth into 2026</li>
+        <li><span class="highlight">Value leadership working</span> traffic &amp; affordability scores improved — CEO confirms strategy execution</li>
+        <li><span class="highlight">Digital &amp; loyalty</span> 210M users + $37B in sales — high engagement &amp; repeat business</li>
+        <li><span class="highlight">Franchisee health</span> systemwide sales growth supports franchisee financial strength</li>
+        <li><span class="highlight">Resilience</span> solid growth despite currency &amp; restructuring — operating cash flow $10.55B</li>
+        <li><span class="highlight">Shareholder return</span> dividend increase + share repurchases ($2.06B in 2025)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Quote / CEO message -->
+  <div class="quote">
+    <i class="fas fa-quote-left"></i> “McDonald's value leadership is working. By listening to customers and taking action, we have improved traffic and strengthened our value & affordability scores.” <br>
+    <span style="display: block; margin-top: 0.8rem; font-style: normal; font-weight: 500;">— Chris Kempczinski, Chairman &amp; CEO</span>
+    <span style="display: block; font-style: normal; font-size: 0.9rem; color: #555; margin-top: 0.2rem;"><i class="far fa-calendar"></i> February 11, 2026</span>
+  </div>
+
+  <!-- additional metrics -->
+  <div style="display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; background: #f7f4f1; padding: 1.2rem 1.8rem; border-radius: 40px; margin: 1.5rem 0 0.5rem; align-items: center; justify-content: space-between;">
+    <span><i class="fas fa-flag-usa" style="color:#da291c;"></i> U.S. comp Q4 <strong>+6.8%</strong></span>
+    <span><i class="fas fa-globe" style="color:#da291c;"></i> Intl Operated Q4 <strong>+5.2%</strong></span>
+    <span><i class="fas fa-earth-americas" style="color:#da291c;"></i> Intl Dev Licensed Q4 <strong>+4.5%</strong></span>
+    <span><i class="fas fa-coins" style="color:#da291c;"></i> Full-year EPS <strong>$11.95</strong> · adjusted <strong>$12.20</strong></span>
+  </div>
+
+  <!-- footer -->
+  <div class="footer-note">
+    <div>
+      <i class="fas fa-file-alt"></i> Based on McDonald’s Q4 &amp; full-year 2025 earnings release (Feb 2026)
+    </div>
+    <div class="disclaimer">
+      <i class="fas fa-circle-info"></i> Constant-currency, adjusted items &amp; non-GAAP measures — see original filing
+    </div>
+  </div>
+</div>
+</body>
+</html>
